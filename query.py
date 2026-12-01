@@ -68,11 +68,17 @@ def ask_question(question: str) -> str:
         )
 
     embeddings = OpenAIEmbeddings()
-    vector_store = FAISS.load_local(
-        str(VECTOR_STORE_PATH),
-        embeddings,
-        allow_dangerous_deserialization=True
-    )
+    try:
+        vector_store = FAISS.load_local(
+            str(VECTOR_STORE_PATH),
+            embeddings,
+            allow_dangerous_deserialization=True
+        )
+    except (OSError, EOFError, RuntimeError, ValueError) as error:
+        raise ValueError(
+            "Vector store could not be loaded. It may be corrupted or incompatible; "
+            "run 'python ingest.py' to rebuild it."
+        ) from error
 
     docs = vector_store.similarity_search(cleaned_question, k=RETRIEVAL_K)
     context_parts = [
