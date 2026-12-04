@@ -1,4 +1,5 @@
 import os
+import pickle
 from pathlib import Path
 
 from dotenv import load_dotenv
@@ -74,7 +75,7 @@ def ask_question(question: str) -> str:
             embeddings,
             allow_dangerous_deserialization=True
         )
-    except (OSError, EOFError, RuntimeError, ValueError) as error:
+    except (OSError, EOFError, RuntimeError, ValueError, pickle.UnpicklingError) as error:
         raise ValueError(
             "Vector store could not be loaded. It may be corrupted or incompatible; "
             "run 'python ingest.py' to rebuild it."
