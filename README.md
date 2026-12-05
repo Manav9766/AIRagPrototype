@@ -95,6 +95,8 @@ This works in PowerShell and macOS/Linux shells. `ingest_documents(...)` accepts
 
 Ingestion creates embeddings through the OpenAI API, and querying also calls the OpenAI API. Depending on your account and model usage, these operations may incur API charges.
 
+**Local index privacy:** The generated `vector_store/index.pkl` contains the document chunks and associated metadata, not just numerical embeddings. Treat the entire `vector_store/` directory as sensitive if you index private documents. Do not share it, and delete it when you no longer need the indexed content.
+
 **Document privacy:** During ingestion, text chunks extracted from the PDF are sent to the OpenAI embeddings API. When answering a question, the retrieved text chunks and your question are sent to the OpenAI model. Although the FAISS index is stored locally, document content is not processed entirely offline. Avoid indexing confidential or personal information unless you are authorized to send it to the configured API provider.
 
 ### Build the vector store
