@@ -8,7 +8,7 @@ This project demonstrates a simple Retrieval-Augmented Generation (RAG) pipeline
 2. Chunks are converted into vector embeddings.
 3. Embeddings are stored in a local FAISS vector database.
 4. User queries retrieve the most relevant chunks.
-5. The LLM generates an answer using only the retrieved context.
+5. The LLM is prompted to generate an answer using only the retrieved context; this is not a guarantee of factual grounding.
 
 ## Tech Stack
 - Python
