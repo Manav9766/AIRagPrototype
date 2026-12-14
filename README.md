@@ -44,8 +44,10 @@ source .venv/bin/activate
 ### 2. Install dependencies
 
 ```bash
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 ```
+
+Dependencies are currently unpinned, so installations at different times may resolve different package versions. For reproducible troubleshooting, record the installed versions with `python -m pip freeze` in your activated virtual environment.
 
 ### 3. Configure the OpenAI API key
 
