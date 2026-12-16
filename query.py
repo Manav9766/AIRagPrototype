@@ -111,6 +111,9 @@ if __name__ == "__main__":
 
         try:
             answer = ask_question(q)
+        except KeyboardInterrupt:
+            print()
+            break
         except (FileNotFoundError, EnvironmentError, ValueError) as error:
             print(f"\nSetup error: {error}\n")
             continue
