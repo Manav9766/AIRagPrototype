@@ -73,6 +73,8 @@ def ask_question(question: str) -> str:
         vector_store = FAISS.load_local(
             str(VECTOR_STORE_PATH),
             embeddings,
+            # FAISS metadata uses pickle; load only indexes generated locally
+            # from trusted sources. File existence checks do not establish trust.
             allow_dangerous_deserialization=True
         )
     except (OSError, EOFError, RuntimeError, ValueError, pickle.UnpicklingError) as error:
