@@ -65,5 +65,7 @@ def ingest_documents(source_path: str | Path = DEFAULT_SOURCE) -> None:
 if __name__ == "__main__":
     try:
         ingest_documents()
+    except KeyboardInterrupt:
+        raise SystemExit(130) from None
     except (FileNotFoundError, ValueError, EnvironmentError) as error:
         raise SystemExit(f"Ingestion setup error: {error}") from error
